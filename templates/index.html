@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DebugMate - Your Beginner Debugging Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+            <h1>DebugMate</h1>
+            <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
+
+        <p class="tagline">
+            A simple and smart companion that helps beginners understand, fix, and learn from coding errors.
+        </p>
+
+        <div class="card">
+            <label for="language">Select Programming Language</label>
+            <select id="language">
+                <option value="java">Java</option>
+                <option value="python">Python</option>
+                <option value="cpp">C/C++</option>
+            </select>
+
+            <label for="code">Paste Your Code (Optional)</label>
+            <textarea id="code" placeholder="Paste your code here..."></textarea>
+
+            <label for="error_message">Paste Error Message</label>
+            <textarea id="error_message" placeholder="Example: NullPointerException"></textarea>
+
+            <button id="analyzeBtn" onclick="analyzeError()">Analyze Error</button>
+        </div>
+
+        <div class="result-card" id="resultCard" style="display: none;">
+            <h2>Analysis Result</h2>
+            <p><strong>Error Found:</strong> <span id="errorFound"></span></p>
+            <p><strong>Error Category:</strong> <span id="errorCategory"></span></p>
+            <p><strong>Meaning:</strong> <span id="meaning"></span></p>
+            <p><strong>Possible Cause:</strong> <span id="cause"></span></p>
+            <p><strong>Suggested Fix:</strong> <span id="fix"></span></p>
+            <p><strong>Learning Tip:</strong> <span id="tip"></span></p>
+            <p><strong>Sample Corrected Code:</strong></p>
+            <pre id="sampleCode" class="sample-code"></pre>
+            <button class="copy-btn" onclick="copyFix()">Copy Suggested Fix</button>
+            <p><strong>Error Severity:</strong> <span id="severity"></span></p>
+            <p><strong>Confidence Score:</strong> <span id="confidence"></span></p>
+        </div>
+
+        <div class="history-card" id="historyCard">
+            <div class="history-header">
+                <h2>Recent Error History</h2>
+                <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+            </div>
+            <ul id="historyList">
+                <li>No recent errors yet.</li>
+            </ul>
+        </div>
+
+        <footer class="footer">
+            Built for beginners • Learn from every error with <strong>DebugMate</strong>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
